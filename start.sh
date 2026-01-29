@@ -12,7 +12,8 @@ KOMARI_SECRET="${KOMARI_SECRET:-}"
 # ==============================
 if [ -n "$KOMARI_SERVER" ] && [ -n "$KOMARI_SECRET" ]; then
     echo "[Komari] 启动监控..."
-    /app/komari-agent -e "$KOMARI_SERVER" -t "$KOMARI_SECRET" --disable-auto-update &
+    # 修改点：添加 > /dev/stdout 2>&1
+    /app/komari-agent -e "$KOMARI_SERVER" -t "$KOMARI_SECRET" --disable-auto-update > /dev/stdout 2>&1 &
 else
     echo "[Komari] 未配置，跳过。"
 fi
